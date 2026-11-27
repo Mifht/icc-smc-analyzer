@@ -4,278 +4,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICC + SMC Analyzer</title>
-
+<title>JAY PIPS | ICC × SMC</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-
+:root{
+--bg:#090812;--panel:#171426;--red:#ff3158;
+--blue:#36c9ff;--gold:#ffc857;--purple:#a66cff;
+}
 body{
- margin:0;
- background:#090e18;
- color:#eef3ff;
- font-family:Arial,sans-serif;
+margin:0;background:radial-gradient(ellipse at 10% 5%,#42102e,transparent 38%),
+radial-gradient(ellipse at 90% 20%,#102c53,transparent 38%),var(--bg);
+color:#fff;font-family:Rajdhani,sans-serif;
 }
-
 header{
- padding:22px 18px;
- background:#111b2b;
- border-bottom:1px solid #26344a;
+padding:20px 6%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #ffffff20;
+background:#090812dd;position:sticky;top:0;z-index:5;
 }
-
-header h2{margin:0;font-size:20px}
-header p{color:#8495af;font-size:12px}
-
-main{
- padding:16px;
- max-width:850px;
- margin:auto;
+.logo{font:900 19px Orbitron;letter-spacing:2px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:18px}
+nav a{color:#ccc;text-decoration:none;font-weight:700}
+nav a:hover{color:var(--blue)}
+.hero{padding:65px 7% 55px;position:relative;overflow:hidden}
+.hero:after{
+content:"";position:absolute;width:300px;height:300px;
+right:5%;top:10px;border-radius:50%;
+background:radial-gradient(circle,#ff315855,transparent 70%);
+filter:blur(15px);pointer-events:none;
 }
-
+.tag{color:#ff91a7;border:1px solid #ff315877;
+padding:8px 13px;border-radius:30px;font-weight:700;letter-spacing:2px}
+h1{font:900 clamp(34px,7vw,65px)/1.12 Orbitron;
+max-width:750px;margin:25px 0}
+h1 span{
+background:linear-gradient(90deg,var(--red),var(--purple),var(--blue),var(--gold));
+-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:#bbb5cc;font-size:19px;max-width:550px}
+.energy{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+.energy span{padding:9px 13px;border:1px solid #ffffff22;
+border-radius:9px;background:#ffffff0b;font-weight:700}
+.energy span:nth-child(1){color:var(--red)}
+.energy span:nth-child(2){color:var(--blue)}
+.energy span:nth-child(3){color:var(--gold)}
+.energy span:nth-child(4){color:var(--purple)}
+main{padding:0 6% 55px;max-width:1400px;margin:auto}
+.heading{font:700 20px Orbitron;margin:30px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{
- background:#121d2e;
- border:1px solid #26354a;
- border-radius:13px;
- padding:16px;
- margin-bottom:15px;
+background:linear-gradient(145deg,#211b35,#11101c);
+border:1px solid #ffffff18;border-radius:15px;padding:18px;
+box-shadow:0 8px 30px #0005;
 }
-
-label{
- display:block;
- color:#91a3bd;
- font-size:12px;
- margin-bottom:7px;
+.card h3{font:700 15px Orbitron;margin:0 0 10px}
+.card p{color:#aaa4bc;margin:0;font-size:16px;line-height:1.5}
+.red{color:var(--red)}.blue{color:var(--blue)}
+.gold{color:var(--gold)}.purple{color:var(--purple)}
+.chart-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:15px}
+.chart-head{display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+select{background:#29233e;color:white;border:1px solid #ffffff30;
+border-radius:8px;padding:9px;font:600 14px Rajdhani}
+canvas{width:100%;height:270px;display:block}
+.note{color:#89839d;font-size:13px;margin-top:10px}
+.concept{border-left:3px solid var(--purple);padding:10px 12px;
+background:#ffffff08;margin-bottom:12px;border-radius:0 9px 9px 0}
+.concept strong{font:700 13px Orbitron}
+.concept p{margin:5px 0 0;color:#aaa4bc}
+footer{text-align:center;padding:25px;color:#777188;
+border-top:1px solid #ffffff18}
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.chart-layout{grid-template-columns:1fr}
+nav{gap:10px}nav a{font-size:13px}
 }
-
-select,button{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #34445d;
- background:#1b2a40;
- color:white;
- font-size:14px;
-}
-
-button{
- background:#276bce;
- border:0;
- font-weight:bold;
- margin-top:12px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.stat{
- background:#1b293d;
- padding:13px;
- border-radius:10px;
-}
-
-.stat small{color:#91a3bd}
-.stat strong{display:block;margin-top:8px}
-
-.green{color:#38d99b}
-.yellow{color:#f4c66c}
-
-canvas{
- width:100%;
- height:230px;
-}
-
-.result{
- line-height:1.8;
- color:#c1cee0;
- font-size:13px;
-}
-
-footer{
- text-align:center;
- color:#71819a;
- padding:20px;
- font-size:11px;
+@media(max-width:430px){
+header{padding:16px 4%}.logo{font-size:15px}
+main{padding-left:4%;padding-right:4%}
+.card{padding:13px}.grid{gap:9px}
+canvas{height:230px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-<h2>ICC + SMC ANALYZER</h2>
-<p>Educational Market Structure Dashboard</p>
+<div class="logo">JAY <span>PIPS</span></div>
+<nav>
+<a href="#concepts">Concepts</a>
+<a href="#chart">Chart Lab</a>
+</nav>
 </header>
 
+<section class="hero">
+<div class="tag">THE NEXT GENERATION CHART LAB</div>
+<h1>MASTER THE <span>MARKET STRUCTURE.</span></h1>
+<p>Study price action. Understand market structure. Sharpen your chart-reading knowledge.</p>
+<div class="energy">
+<span>🔥 FLAME ENERGY</span>
+<span>⚡ LIGHTNING</span>
+<span>✦ GOLDEN AURA</span>
+<span>🌊 WATER FLOW</span>
+</div>
+</section>
+
 <main>
+<div class="heading" id="concepts">THE KNOWLEDGE SCROLL</div>
+<div class="grid">
+<div class="card"><h3 class="red">BOS</h3>
+<p>Break of Structure: price moving beyond a previous structural swing.</p></div>
+<div class="card"><h3 class="blue">CHOCH</h3>
+<p>Change of Character: a possible shift in market structure.</p></div>
+<div class="card"><h3 class="gold">FVG</h3>
+<p>Fair Value Gap: an imbalance across a three-candle sequence.</p></div>
+<div class="card"><h3 class="purple">LIQUIDITY</h3>
+<p>Areas around notable highs and lows where orders may be concentrated.</p></div>
+</div>
 
+<div class="heading" id="chart">THE TRAINING ARENA</div>
+<div class="chart-layout">
 <div class="card">
-<h3>Market Scanner</h3>
-
-<label>SELECT INSTRUMENT</label>
-
-<select id="market">
-<option>Sample Volatility 10</option>
-<option>Sample Volatility 25</option>
-<option>Sample Volatility 50</option>
-<option>Sample Volatility 75</option>
-<option>Sample Volatility 100</option>
-<option>Sample Boom 500</option>
-<option>Sample Crash 500</option>
-<option>Sample Jump Index</option>
+<div class="chart-head">
+<strong>SIMULATED CANDLESTICK CHART</strong>
+<select id="period">
+<option value="15">15 candles</option>
+<option value="25" selected>25 candles</option>
+<option value="35">35 candles</option>
 </select>
-
-<label style="margin-top:15px">TIMEFRAME</label>
-
-<select id="timeframe">
-<option>4H</option>
-<option>1H</option>
-<option selected>15M</option>
-<option>5M</option>
-</select>
-
-<button onclick="analyze()">RUN SAMPLE ANALYSIS</button>
 </div>
-
-<div class="card">
-<h3>Market Overview</h3>
-
-<div class="stats">
-
-<div class="stat">
-<small>Market Bias</small>
-<strong class="yellow" id="bias">Awaiting analysis</strong>
-</div>
-
-<div class="stat">
-<small>Structure</small>
-<strong id="structure">Not analyzed</strong>
-</div>
-
-<div class="stat">
-<small>Support</small>
-<strong id="support">--</strong>
-</div>
-
-<div class="stat">
-<small>Resistance</small>
-<strong id="resistance">--</strong>
-</div>
-
-</div>
-</div>
-
-<div class="card">
-<h3>Sample Candlestick Chart</h3>
 <canvas id="chart"></canvas>
-<p class="result">Illustrative candles only. No live market data connected.</p>
+<div class="note">Illustrative sample data only. Not connected to live markets.</div>
 </div>
-
 <div class="card">
-<h3>ICC + SMC Analysis</h3>
-
-<div class="result" id="analysis">
-Select a market and run the sample analysis.
+<h3 class="gold">TRAINING NOTES</h3>
+<div class="concept"><strong class="blue">01 — STRUCTURE</strong>
+<p>Study the sequence of swing highs and swing lows.</p></div>
+<div class="concept"><strong class="red">02 — DISPLACEMENT</strong>
+<p>Recognize strong directional candle movement.</p></div>
+<div class="concept"><strong class="gold">03 — IMBALANCE</strong>
+<p>Study how gaps between candle ranges are identified.</p></div>
+<div class="concept"><strong class="purple">04 — CONTEXT</strong>
+<p>Consider the broader structure before interpreting one candle.</p></div>
 </div>
 </div>
-
 </main>
 
-<footer>
-ICC + SMC ANALYZER • EDUCATIONAL DEMONSTRATION
-</footer>
+<footer>JAY PIPS · ICC × SMC ANIME EDITION · EDUCATIONAL PROJECT</footer>
 
 <script>
+const canvas=document.getElementById("chart");
+const ctx=canvas.getContext("2d");
+const period=document.getElementById("period");
 
-function drawChart(){
-
- const c=document.getElementById("chart");
- const ctx=c.getContext("2d");
-
- const w=c.width=c.clientWidth*2;
- const h=c.height=460;
-
- ctx.clearRect(0,0,w,h);
-
- ctx.strokeStyle="#26354a";
-
- for(let i=1;i<5;i++){
-  ctx.beginPath();
-  ctx.moveTo(0,h*i/5);
-  ctx.lineTo(w,h*i/5);
-  ctx.stroke();
- }
-
- let price=250;
-
- for(let i=0;i<35;i++){
-
-  let open=price;
-  let close=price+(Math.random()-.48)*30;
-
-  let x=15+i*21;
-
-  let high=Math.max(open,close)+Math.random()*12;
-  let low=Math.min(open,close)-Math.random()*12;
-
-  ctx.strokeStyle=close>=open?"#38d99b":"#f06472";
-  ctx.fillStyle=ctx.strokeStyle;
-
-  ctx.beginPath();
-  ctx.moveTo(x+6,h-high);
-  ctx.lineTo(x+6,h-low);
-  ctx.stroke();
-
-  ctx.fillRect(
-   x,
-   h-Math.max(open,close),
-   12,
-   Math.max(3,Math.abs(close-open))
-  );
-
-  price=close;
- }
+function draw(){
+const count=Number(period.value);
+const rect=canvas.getBoundingClientRect();
+const ratio=window.devicePixelRatio||1;
+canvas.width=rect.width*ratio;
+canvas.height=rect.height*ratio;
+ctx.setTransform(ratio,0,0,ratio,0,0);
+const w=rect.width,h=rect.height;
+ctx.clearRect(0,0,w,h);
+const values=[55,59,53,48,52,45,41,46,50,44,38,42,35,31,37,43,39,46,52,48,56,51,59,64,58,66,61,70,65,73,68,76,72,81,75].slice(0,count);
+const y=v=>h-((v-20)/70)*(h-25)-10;
+ctx.strokeStyle="#ffffff18";
+for(let i=0;i<5;i++){
+let yy=15+i*(h-25)/4;
+ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
 }
-
-function analyze(){
-
- const bias=Math.random()>.5?"Bullish":"Bearish";
-
- document.getElementById("bias").textContent=bias;
-
- document.getElementById("bias").className=
-  bias==="Bullish"?"green":"yellow";
-
- document.getElementById("structure").textContent="Sample BOS";
-
- document.getElementById("support").textContent="Illustrative zone";
-
- document.getElementById("resistance").textContent="Illustrative zone";
-
- document.getElementById("analysis").innerHTML=
-
- "<b>Educational demonstration</b><br>"+
- "Market: "+document.getElementById("market").value+"<br>"+
- "Timeframe: "+document.getElementById("timeframe").value+"<br>"+
- "Sample bias: "+bias+"<br>"+
- "BOS: Demonstration event<br>"+
- "CHOCH: Not verified<br>"+
- "Liquidity: Not verified<br>"+
- "FVG: Not verified<br>"+
- "Order block: Not verified<br><br>"+
- "<b>Conclusion: WAIT</b><br>"+
- "Random sample information only. No actual market analysis.";
-
- drawChart();
+const step=w/count;
+values.forEach((v,i)=>{
+const previous=i===0?52:values[i-1];
+const open=previous,close=v;
+const high=Math.max(open,close)+4+(i%3);
+const low=Math.min(open,close)-3-(i%2);
+const up=close>=open;
+const color=up?"#36c9ff":"#ff3158";
+const x=i*step+step/2;
+ctx.strokeStyle=color;ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(x,y(high));ctx.lineTo(x,y(low));ctx.stroke();
+ctx.fillStyle=color;
+const top=Math.min(y(open),y(close));
+const body=Math.max(3,Math.abs(y(open)-y(close)));
+ctx.fillRect(x-step*.28,top,step*.56,body);
+});
 }
-
-drawChart();
-
-window.addEventListener("resize",drawChart);
-
+period.addEventListener("change",draw);
+window.addEventListener("resize",draw);
+draw();
 </script>
-
 </body>
 </html>
-
