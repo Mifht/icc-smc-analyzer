@@ -1,1 +1,231 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JAY PIPS | ICC SMC Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090812;--panel:#171426;--red:#ff3158;--blue:#36c9ff;--gold:#ffc857;--purple:#a66cff;--muted:#a49db6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0%,#35102f,transparent 35%),radial-gradient(circle at 95% 20%,#102b48,transparent 35%),var(--bg);color:#fff;font-family:Rajdhani,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;background:#0b0915;position:sticky;top:0;z-index:4}
+.logo{font:900 19px Orbitron;letter-spacing:2px}.logo span{color:var(--red)}
+.status{font-size:12px;color:#ffc857}
+main{max-width:1250px;margin:auto;padding:22px 4% 50px}
+.hero{padding:28px 5px 24px}
+.tag{color:#ff829c;letter-spacing:3px;font-weight:700;font-size:12px}
+h1{font:900 clamp(29px,6vw,48px) Orbitron;margin:13px 0}
+h1 span{background:linear-gradient(90deg,var(--red),var(--purple),var(--blue),var(--gold));background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:17px}
+.energy{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.energy span{padding:7px 11px;background:#ffffff0b;border:1px solid #ffffff20;border-radius:8px;font-weight:700}
+.panel{background:linear-gradient(145deg,#201a32,#11101c);border:1px solid #ffffff1c;border-radius:14px;padding:16px;margin-bottom:15px;box-shadow:0 8px 28px #0005}
+h2{font:700 15px Orbitron;letter-spacing:1px;margin:0 0 14px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+select,button{width:100%;background:#29233e;color:white;border:1px solid #ffffff2b;border-radius:8px;padding:11px;font:700 15px Rajdhani}
+button{background:linear-gradient(90deg,#8b2456,#49328c);border:0;cursor:pointer;margin-top:12px}
+button:active{opacity:.8}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;color:var(--gold);border:1px solid #ffc85755;padding:5px 9px;border-radius:20px}
+canvas{width:100%;height:330px;display:block;margin-top:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span:before{content:"●";margin-right:5px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{background:#ffffff08;border:1px solid #ffffff13;border-radius:10px;padding:13px}
+.metric small{color:var(--muted)}
+.metric strong{display:block;font:700 17px Orbitron;margin-top:7px}
+.blue{color:var(--blue)}.red{color:var(--red)}.gold{color:var(--gold)}.purple{color:var(--purple)}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.result{padding:12px;border-radius:9px;background:#ffffff08;border-left:3px solid var(--purple)}
+.result strong{font:700 13px Orbitron}
+.result p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.note{font-size:12px;color:#8d879e;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#777188;border-top:1px solid #ffffff18;padding:22px}
+@media(max-width:600px){.controls{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}canvas{height:270px}}
+@media(max-width:380px){.controls{grid-template-columns:1fr}.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">JAY <span>PIPS</span></div>
+ <div class="status">✦ EDUCATION MODE</div>
+</header>
+<main>
+<section class="hero">
+ <div class="tag">ICC × SMART MONEY CONCEPTS</div>
+ <h1>CHART <span>ANALYZER</span></h1>
+ <div class="sub">Read structure. Study liquidity. Understand price action.</div>
+ <div class="energy">
+  <span style="color:#ff536e">🔥 FLAME</span>
+  <span style="color:#36c9ff">⚡ LIGHTNING</span>
+  <span style="color:#ffc857">✦ GOLD AURA</span>
+  <span style="color:#a66cff">🌊 WATER</span>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>SELECT YOUR INSTRUMENT</h2>
+ <div class="controls">
+  <div><label>Market family</label>
+   <select id="family">
+    <option value="vol">Volatility</option>
+    <option value="jump">Jump</option>
+    <option value="step">Step</option>
+   </select>
+  </div>
+  <div><label>Instrument</label><select id="instrument"></select></div>
+  <div><label>Timeframe</label>
+   <select id="tf">
+    <option>4H</option><option>1H</option><option selected>15M</option><option>5M</option>
+   </select>
+  </div>
+ </div>
+ <button id="analyze">ANALYZE SAMPLE CHART ✦</button>
+</section>
+
+<section class="panel">
+ <div class="charthead">
+  <h2 id="chartTitle">VOLATILITY 10 · 15M</h2>
+  <span class="pill">SAMPLE DATA</span>
+ </div>
+ <canvas id="chart"></canvas>
+ <div class="legend">
+  <span style="color:#36c9ff">Bullish candle</span>
+  <span style="color:#ff3158">Bearish candle</span>
+  <span style="color:#ffc857">Liquidity level</span>
+  <span style="color:#a66cff">FVG zone</span>
+ </div>
+ <div class="note">Illustrative candles only. They are generated locally and do not represent live Deriv prices.</div>
+</section>
+
+<section class="panel">
+ <h2>STRUCTURE SUMMARY</h2>
+ <div class="metrics">
+  <div class="metric"><small>Structure</small><strong id="structure">—</strong></div>
+  <div class="metric"><small>Last event</small><strong id="event">—</strong></div>
+  <div class="metric"><small>Candles studied</small><strong id="count">—</strong></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>ICC × SMC FINDINGS</h2>
+ <div class="results" id="results"></div>
+ <div class="note">These are educational pattern observations, not trade instructions or predictions.</div>
+</section>
+</main>
+<footer>JAY PIPS · ICC × SMC · ANIME EDITION</footer>
+
+<script>
+const instruments={
+ vol:["Volatility 10 Index","Volatility 10 (1s) Index","Volatility 25 Index","Volatility 25 (1s) Index","Volatility 50 Index","Volatility 50 (1s) Index","Volatility 75 Index","Volatility 75 (1s) Index","Volatility 100 Index","Volatility 100 (1s) Index"],
+ jump:["Jump 10 Index","Jump 25 Index","Jump 50 Index","Jump 75 Index","Jump 100 Index"],
+ step:["Step Index","Step Index 200","Step Index 300","Step Index 400","Step Index 500"]
+};
+const family=document.getElementById("family");
+const instrument=document.getElementById("instrument");
+const tf=document.getElementById("tf");
+const canvas=document.getElementById("chart");
+const ctx=canvas.getContext("2d");
+let candles=[];
+let findings=[];
+
+function loadInstruments(){
+ instrument.innerHTML="";
+ instruments[family.value].forEach(name=>{
+  const option=document.createElement("option");
+  option.textContent=name;option.value=name;instrument.appendChild(option);
+ });
+}
+family.addEventListener("change",loadInstruments);
+loadInstruments();
+
+function generateCandles(){
+ let price=100;
+ candles=[];
+ for(let i=0;i<65;i++){
+  const open=price;
+  const move=(Math.random()-.47)*5;
+  const close=open+move;
+  const high=Math.max(open,close)+Math.random()*2;
+  const low=Math.min(open,close)-Math.random()*2;
+  candles.push({open,close,high,low});
+  price=close;
+ }
+}
+
+function detect(){
+ findings=[];
+ const highs=candles.map(c=>c.high);
+ const lows=candles.map(c=>c.low);
+ let bullish=0,bearish=0;
+ candles.forEach(c=>{if(c.close>c.open)bullish++;else bearish++;});
+ const last=candles[candles.length-1];
+ const previous=candles.slice(0,-1);
+ const max=Math.max(...previous.slice(-12).map(c=>c.high));
+ const min=Math.min(...previous.slice(-12).map(c=>c.low));
+ let structure=last.close>last.open?"Bullish candle":"Bearish candle";
+ let event="No recent break";
+ if(last.close>max){event="Possible bullish BOS";findings.push(["BOS","Last close moved above recent sample highs."]);}
+ else if(last.close<min){event="Possible bearish BOS";findings.push(["BOS","Last close moved below recent sample lows."]);}
+ else{findings.push(["Structure","No recent swing break detected in this sample."]);}
+ const recent=candles.slice(-5);
+ const prior=candles.slice(-10,-5);
+ if(recent.reduce((a,c)=>a+c.close-c.open,0)>0 && prior.reduce((a,c)=>a+c.close-c.open,0)<0){
+  findings.push(["CHOCH observation","Recent candle movement differs from the preceding sample movement."]);
+ }
+ let fvg=0;
+ for(let i=2;i<candles.length;i++){
+  const a=candles[i-2],c=candles[i];
+  if(c.low>a.high){fvg++;findings.push(["Bullish FVG",`Sample imbalance between candle ${i-2} and candle ${i}.`]);}
+  if(c.high<a.low){fvg++;findings.push(["Bearish FVG",`Sample imbalance between candle ${i-2} and candle ${i}.`]);}
+ }
+ if(!fvg)findings.push(["FVG","No three-candle gap detected in this sample."]);
+ const equalHighs=highs.slice(-15).filter(v=>Math.abs(v-max)<1.2).length;
+ const equalLows=lows.slice(-15).filter(v=>Math.abs(v-min)<1.2).length;
+ findings.push(["Liquidity study",`Recent sample high: ${max.toFixed(2)} · low: ${min.toFixed(2)}.`]);
+ findings.push(["Candle balance",`${bullish} bullish candles and ${bearish} bearish candles in the sample.`]);
+ document.getElementById("structure").textContent=structure;
+ document.getElementById("event").textContent=event;
+ document.getElementById("count").textContent=candles.length;
+ document.getElementById("results").innerHTML=findings.map(x=>`<div class="result"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join("");
+}
+
+function draw(){
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const w=rect.width,h=rect.height;
+ ctx.clearRect(0,0,w,h);
+ const all=candles.flatMap(c=>[c.high,c.low]);
+ const min=Math.min(...all)-2,max=Math.max(...all)+2;
+ const y=v=>h-18-(v-min)/(max-min)*(h-36);
+ ctx.strokeStyle="#ffffff16";ctx.lineWidth=1;
+ for(let i=0;i<5;i++){
+  const yy=15+i*(h-30)/4;
+  ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();
+ }
+ const step=w/candles.length;
+ candles.forEach((c,i)=>{
+  const x=i*step+step/2;
+  const color=c.close>=c.open?"#36c9ff":"#ff3158";
+  ctx.strokeStyle=color;ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
+  ctx.fillStyle=color;
+  ctx.fillRect(x-step*.29,Math.min(y(c.open),y(c.close)),step*.58,Math.max(2,Math.abs(y(c.open)-y(c.close))));
+ });
+}
+function run(){
+ generateCandles();detect();draw();
+ document.getElementById("chartTitle").textContent=instrument.value+" · "+tf.value;
+}
+document.getElementById("analyze").addEventListener("click",run);
+window.addEventListener("resize",draw);
+run();
+</script>
+</body>
+</html>
+
