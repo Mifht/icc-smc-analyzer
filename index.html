@@ -1,1 +1,281 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICC + SMC Analyzer</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#090e18;
+ color:#eef3ff;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 18px;
+ background:#111b2b;
+ border-bottom:1px solid #26344a;
+}
+
+header h2{margin:0;font-size:20px}
+header p{color:#8495af;font-size:12px}
+
+main{
+ padding:16px;
+ max-width:850px;
+ margin:auto;
+}
+
+.card{
+ background:#121d2e;
+ border:1px solid #26354a;
+ border-radius:13px;
+ padding:16px;
+ margin-bottom:15px;
+}
+
+label{
+ display:block;
+ color:#91a3bd;
+ font-size:12px;
+ margin-bottom:7px;
+}
+
+select,button{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #34445d;
+ background:#1b2a40;
+ color:white;
+ font-size:14px;
+}
+
+button{
+ background:#276bce;
+ border:0;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.stat{
+ background:#1b293d;
+ padding:13px;
+ border-radius:10px;
+}
+
+.stat small{color:#91a3bd}
+.stat strong{display:block;margin-top:8px}
+
+.green{color:#38d99b}
+.yellow{color:#f4c66c}
+
+canvas{
+ width:100%;
+ height:230px;
+}
+
+.result{
+ line-height:1.8;
+ color:#c1cee0;
+ font-size:13px;
+}
+
+footer{
+ text-align:center;
+ color:#71819a;
+ padding:20px;
+ font-size:11px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>ICC + SMC ANALYZER</h2>
+<p>Educational Market Structure Dashboard</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Market Scanner</h3>
+
+<label>SELECT INSTRUMENT</label>
+
+<select id="market">
+<option>Sample Volatility 10</option>
+<option>Sample Volatility 25</option>
+<option>Sample Volatility 50</option>
+<option>Sample Volatility 75</option>
+<option>Sample Volatility 100</option>
+<option>Sample Boom 500</option>
+<option>Sample Crash 500</option>
+<option>Sample Jump Index</option>
+</select>
+
+<label style="margin-top:15px">TIMEFRAME</label>
+
+<select id="timeframe">
+<option>4H</option>
+<option>1H</option>
+<option selected>15M</option>
+<option>5M</option>
+</select>
+
+<button onclick="analyze()">RUN SAMPLE ANALYSIS</button>
+</div>
+
+<div class="card">
+<h3>Market Overview</h3>
+
+<div class="stats">
+
+<div class="stat">
+<small>Market Bias</small>
+<strong class="yellow" id="bias">Awaiting analysis</strong>
+</div>
+
+<div class="stat">
+<small>Structure</small>
+<strong id="structure">Not analyzed</strong>
+</div>
+
+<div class="stat">
+<small>Support</small>
+<strong id="support">--</strong>
+</div>
+
+<div class="stat">
+<small>Resistance</small>
+<strong id="resistance">--</strong>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h3>Sample Candlestick Chart</h3>
+<canvas id="chart"></canvas>
+<p class="result">Illustrative candles only. No live market data connected.</p>
+</div>
+
+<div class="card">
+<h3>ICC + SMC Analysis</h3>
+
+<div class="result" id="analysis">
+Select a market and run the sample analysis.
+</div>
+</div>
+
+</main>
+
+<footer>
+ICC + SMC ANALYZER • EDUCATIONAL DEMONSTRATION
+</footer>
+
+<script>
+
+function drawChart(){
+
+ const c=document.getElementById("chart");
+ const ctx=c.getContext("2d");
+
+ const w=c.width=c.clientWidth*2;
+ const h=c.height=460;
+
+ ctx.clearRect(0,0,w,h);
+
+ ctx.strokeStyle="#26354a";
+
+ for(let i=1;i<5;i++){
+  ctx.beginPath();
+  ctx.moveTo(0,h*i/5);
+  ctx.lineTo(w,h*i/5);
+  ctx.stroke();
+ }
+
+ let price=250;
+
+ for(let i=0;i<35;i++){
+
+  let open=price;
+  let close=price+(Math.random()-.48)*30;
+
+  let x=15+i*21;
+
+  let high=Math.max(open,close)+Math.random()*12;
+  let low=Math.min(open,close)-Math.random()*12;
+
+  ctx.strokeStyle=close>=open?"#38d99b":"#f06472";
+  ctx.fillStyle=ctx.strokeStyle;
+
+  ctx.beginPath();
+  ctx.moveTo(x+6,h-high);
+  ctx.lineTo(x+6,h-low);
+  ctx.stroke();
+
+  ctx.fillRect(
+   x,
+   h-Math.max(open,close),
+   12,
+   Math.max(3,Math.abs(close-open))
+  );
+
+  price=close;
+ }
+}
+
+function analyze(){
+
+ const bias=Math.random()>.5?"Bullish":"Bearish";
+
+ document.getElementById("bias").textContent=bias;
+
+ document.getElementById("bias").className=
+  bias==="Bullish"?"green":"yellow";
+
+ document.getElementById("structure").textContent="Sample BOS";
+
+ document.getElementById("support").textContent="Illustrative zone";
+
+ document.getElementById("resistance").textContent="Illustrative zone";
+
+ document.getElementById("analysis").innerHTML=
+
+ "<b>Educational demonstration</b><br>"+
+ "Market: "+document.getElementById("market").value+"<br>"+
+ "Timeframe: "+document.getElementById("timeframe").value+"<br>"+
+ "Sample bias: "+bias+"<br>"+
+ "BOS: Demonstration event<br>"+
+ "CHOCH: Not verified<br>"+
+ "Liquidity: Not verified<br>"+
+ "FVG: Not verified<br>"+
+ "Order block: Not verified<br><br>"+
+ "<b>Conclusion: WAIT</b><br>"+
+ "Random sample information only. No actual market analysis.";
+
+ drawChart();
+}
+
+drawChart();
+
+window.addEventListener("resize",drawChart);
+
+</script>
+
+</body>
+</html>
+
